@@ -1,0 +1,35 @@
+# Computes the character tables of every group used in the paper and compares s, b with the stated values.
+SetInfoLevel(InfoWarning,0);
+sb:=function(G) local irr; irr:=Irr(CharacterTable(G));
+  return [Sum(irr,x->Sum(ValuesOfClassFunction(x),y->y)),Sum(irr,x->x[1])]; end;;
+# extraspecial group of order p^3, exponent p, extended by K <= SL(2,p), as 4x4 matrices over GF(p)
+ext:=function(p,gensK) local F,o,J,emb,gens;
+  F:=GF(p); o:=One(F); J:=[[0,1],[-1,0]]*o;
+  emb:=function(M,v) local w,A,i,j; w:=(v*TransposedMat(J))*M; A:=NullMat(4,4,F);
+    A[1][1]:=o; A[4][4]:=o;
+    for i in [1,2] do for j in [1,2] do A[i+1][j+1]:=M[i][j]; od; A[i+1][4]:=v[i]; A[1][i+1]:=w[i]; od;
+    return A; end;
+  gens:=List(gensK,M->emb(M,[0,0]*o));
+  Add(gens,emb(IdentityMat(2,F),[1,0]*o)); Add(gens,emb(IdentityMat(2,F),[0,1]*o));
+  return Image(IsomorphismPcGroup(Group(gens))); end;;
+dic:=function(p) local S,r,t; S:=SL(2,p);
+  repeat r:=PseudoRandom(S); until Order(r)=p+1;
+  repeat t:=PseudoRandom(S); until Order(t)=4 and r^t=r^-1;
+  return [r,t]; end;;
+sl23:=function() local c; c:=First(ConjugacyClassesSubgroups(SL(2,5)),x->Size(Representative(x))=24);
+  return GeneratorsOfGroup(Representative(c)); end;;
+ok:=true;;
+check:=function(name,G,order,s,b) local v,good; v:=sb(G); good:=(Size(G)=order and v=[s,b]);
+  Print(name,": order ",Size(G),", s=",v[1],", b=",v[2]); if good then Print("  OK\n"); else Print("  MISMATCH\n"); ok:=false; fi; end;;
+check("G_5",ext(5,dic(5)),1500,184,192);
+check("G_7",ext(7,dic(7)),5488,461,478);
+check("G_11",ext(11,dic(11)),31944,1605,1674);
+check("G_13",ext(13,dic(13)),61516,2560,2680);
+check("G_3 (p=3, not a counterexample)",ext(3,dic(3)),216,53,50);
+check("D",DihedralGroup(30),30,23,16);
+H:=ext(5,sl23());; check("H",H,3000,201,276);
+if not (IsSolvableGroup(H) and Size(Centre(H))=5) then ok:=false; fi;
+if 23*2560*201<>16*2680*276 then ok:=false; fi;
+Print("s(DxG_13xH)=",23*2560*201,", b(DxG_13xH)=",16*2680*276,"\n");
+for p in Filtered([5..2000],IsPrimeInt) do if -2*(p-1)^2+(p-1)*(p+2)/2+2*p*Int((p+1)/4)>=0 then ok:=false; fi; od;
+if ok then Print("ALL CHECKS PASSED\n"); else Print("FAILED\n"); fi;

@@ -1,0 +1,7 @@
+240 19 neg: [(('H', 5, 'Dic', 3), '23/24'), (('H', 13, 'Dic', 7), '64/67'), (('H', 5, 'BP', 24), '67/92'), (('H', 7, 'BP', 24), '38/47'), (('H', 11, 'BP', 120), '589/1150')]
+0 0 Optimization terminated successfully. (HiGHS Status 7: Optimal) 1.166666666666666
+1 0 Optimization terminated successfully. (HiGHS Status 7: Optimal) 3.0
+1 ('Dih', 15) 23/16
+1 ('H', 13, 'Dic', 7) 64/67
+1 ('H', 5, 'BP', 24) 67/92
+product 1

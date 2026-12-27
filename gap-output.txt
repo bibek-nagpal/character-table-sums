@@ -1,0 +1,9 @@
+G_5: order 1500, s=184, b=192  OK
+G_7: order 5488, s=461, b=478  OK
+G_11: order 31944, s=1605, b=1674  OK
+G_13: order 61516, s=2560, b=2680  OK
+G_3 (p=3, not a counterexample): order 216, s=53, b=50  OK
+D: order 30, s=23, b=16  OK
+H: order 3000, s=201, b=276  OK
+s(DxG_13xH)=11834880, b(DxG_13xH)=11834880
+ALL CHECKS PASSED

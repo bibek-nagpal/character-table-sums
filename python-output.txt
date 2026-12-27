@@ -1,0 +1,1 @@
+group order 1500 classes 32 prime 6121 degree sum 192 sum of squares 1500 table sum 184 K gens (0, 4, 1, 1) (0, 2, 2, 0) degrees [1, 1, 1, 1, 2, 2, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 10, 10, 10, 10, 10, 10, 10, 10, 12, 12]
