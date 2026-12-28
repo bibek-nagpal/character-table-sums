@@ -1,6 +1,6 @@
 # Proof package: character table sums
 
-These files support the paper "On a conjecture of Fields about character table sums". The proofs in the paper need no computer. These files check the numbers.
+These files support the paper "On a conjecture of Fields about character table sums" by Bibek Nagpal ([paper.pdf](paper.pdf)). The proofs in the paper need no computer. These files check the numbers.
 
 - Run `sh verify.sh`. It computes the tables in Section 6 with GAP, checks the formula in Remark 3.4 for four groups, and recomputes the order-1500 case in Python without GAP. The line `RESULT: verified` means every stated value matched.
 - `gap-output.txt` and `python-output.txt` hold a recorded run.
