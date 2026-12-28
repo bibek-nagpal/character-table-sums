@@ -1,0 +1,4 @@
+ratios 3417 below 1: 53 equal 1: []
+nodes 181
+1 products with s=b and order at most 5536440000
+(5536440000, [('P:SL(2,3)', 5), ('P:Dic', 13, 28), ('SmallGroup', 30, 3)])

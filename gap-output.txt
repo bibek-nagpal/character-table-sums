@@ -6,4 +6,8 @@ G_3 (p=3, not a counterexample): order 216, s=53, b=50  OK
 D: order 30, s=23, b=16  OK
 H: order 3000, s=201, b=276  OK
 s(DxG_13xH)=11834880, b(DxG_13xH)=11834880
+G_5: real-valued sums 180 and 30  OK
+G_7: real-valued sums 461 and 58  OK
+G_13: real-valued sums 2548 and 182  OK
+H: real-valued sums 185 and 30  OK
 ALL CHECKS PASSED

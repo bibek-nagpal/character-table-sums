@@ -31,5 +31,16 @@ H:=ext(5,sl23());; check("H",H,3000,201,276);
 if not (IsSolvableGroup(H) and Size(Centre(H))=5) then ok:=false; fi;
 if 23*2560*201<>16*2680*276 then ok:=false; fi;
 Print("s(DxG_13xH)=",23*2560*201,", b(DxG_13xH)=",16*2680*276,"\n");
+# Fields's second conjecture: the sums restricted to real-valued characters, compared with the formula in Remark 3.4.
+sbr:=function(G) local irr; irr:=Filtered(Irr(CharacterTable(G)),x->x=ComplexConjugate(x));
+  return [Sum(irr,x->Sum(ValuesOfClassFunction(x),y->y)),Sum(irr,x->x[1])]; end;;
+checkreal:=function(name,p,gensK) local K,r,v,d; K:=Group(gensK); v:=sbr(ext(p,gensK));
+  r:=Filtered(Irr(K),x->x=ComplexConjugate(x));
+  d:=(p^2-1)*(p-1-1/Size(K))+Sum(r,x->((p^2-1)/Size(K)-1)*x[1]+p*Sum(ValuesOfClassFunction(x),y->y));
+  Print(name,": real-valued sums ",v[1]," and ",v[2]); if v[1]-v[2]=d and d>0 then Print("  OK\n"); else Print("  MISMATCH ",d,"\n"); ok:=false; fi; end;;
+checkreal("G_5",5,dic(5));
+checkreal("G_7",7,dic(7));
+checkreal("G_13",13,dic(13));
+checkreal("H",5,sl23());
 for p in Filtered([5..2000],IsPrimeInt) do if -2*(p-1)^2+(p-1)*(p+2)/2+2*p*Int((p+1)/4)>=0 then ok:=false; fi; od;
 if ok then Print("ALL CHECKS PASSED\n"); else Print("FAILED\n"); fi;
