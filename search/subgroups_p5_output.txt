@@ -1,0 +1,7 @@
+K = C2: order 250, s = 142, b = 66, formula s-b = 76  OK
+K = C3: order 375, s = 151, b = 87, formula s-b = 64  OK
+K = C4: order 500, s = 158, b = 108, formula s-b = 50  OK
+K = C6: order 750, s = 170, b = 150, formula s-b = 20  OK
+K = Q8: order 1000, s = 175, b = 150, formula s-b = 25  OK
+K = C3 : C4: order 1500, s = 184, b = 192, formula s-b = -8  OK
+K = SL(2,3): order 3000, s = 201, b = 276, formula s-b = -75  OK
